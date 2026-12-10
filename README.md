@@ -31,7 +31,7 @@ VkSwiper::enqueue_swiper();
 
 ## Change log
 
-* [ 開発環境 ] Node.js を 24.18.0 から 24.22.1 にアップデートし、CI でも最新の 24 系を使うように変更（2026年10月の Node.js セキュリティリリース対応）
+* [ 開発環境 ] Node.js を 24.18.0 から 24.24.0 にアップデートし、CI でも最新の 24 系を使うように変更（2026年10月・12月の Node.js セキュリティリリース対応）
 
 * [ 開発環境 ] Node.js のバージョン指定を package.json の volta から .node-version に移行
 
