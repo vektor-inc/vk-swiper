@@ -11,7 +11,7 @@
 namespace VektorInc\VK_Swiper;
 
 // Set version number.
-const SWIPER_VERSION = '14.0.6';
+const SWIPER_VERSION = '14.5.0';
 
 /**
  * VK Swiper
