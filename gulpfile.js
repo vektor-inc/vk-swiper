@@ -20,6 +20,8 @@
 
 var gulp = require('gulp');
 var fs = require('fs');
+var postcss = require('gulp-postcss');
+var nesting = require('postcss-nesting');
 var Transform = require('stream').Transform;
 
 /**
@@ -69,9 +71,11 @@ function remove_source_map_comment() {
   });
 }
 
+// CSS 仕様準拠でネストを展開し、旧ブラウザでもクリック制御などを有効にする。
 function copy_swiper_css() {
   return gulp.src('./node_modules/swiper/swiper-bundle.min.css', { encoding: false })
       .pipe(remove_source_map_comment())
+      .pipe(postcss([nesting()]))
       .pipe(gulp.dest('./src/assets/css/'));
 }
 
