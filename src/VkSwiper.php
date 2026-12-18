@@ -5,7 +5,7 @@
  * @package vektor-inc/vk-swiper
  * @license GPL-2.0+
  *
- * @version 0.4.2
+ * @version 0.4.3
  */
 
 namespace VektorInc\VK_Swiper;
