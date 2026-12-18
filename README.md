@@ -48,6 +48,7 @@ $info = \VektorInc\VK_Swiper\SwiperRegistry::get_asset_info();
 
 ## Change log
 
+= 0.5.0 =
 * [ 機能追加 ] 複数製品が同梱する Swiper の最新版の選択と、採用結果・実際の登録内容の確認 API を追加
 
 * [ 不具合修正 ] Composer の配布物に開発用ファイルが含まれ、同梱したテーマ・プラグインが WordPress.org の自動審査でアップロードできない不具合を修正
