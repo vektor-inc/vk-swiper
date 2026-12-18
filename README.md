@@ -51,6 +51,7 @@ $info = \VektorInc\VK_Swiper\SwiperRegistry::get_asset_info();
 * [ 機能追加 ] 複数製品が同梱する Swiper の最新版の選択と、採用結果・実際の登録内容の確認 API を追加
 
 * [ 不具合修正 ] Composer の配布物に開発用ファイルが含まれ、同梱したテーマ・プラグインが WordPress.org の自動審査でアップロードできない不具合を修正
+* [ 不具合修正 ] 古いブラウザでフェード効果のスライダーが意図しないリンクへ遷移する、ページネーションのドットがくっつくなどの不具合を修正
 * [ 開発環境 ] 開発用パッケージの脆弱性（glob・minimatch・qs・ws）を解消するため、@wordpress/env を 12.4.1 に更新し、rimraf・qs を overrides で固定
 
 = 0.4.3 =
