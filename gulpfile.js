@@ -113,6 +113,9 @@ function sync_swiper_version(done) {
     console.log('SWIPER_VERSION を ' + swiper_version + ' に更新しました。');
   }
 
+  // 各コピーがクラスの定数を参照せず読めるメタデータを生成する。
+  fs.writeFileSync('./src/swiper-version.php', "<?php\n/** npm の Swiper 実バージョンから自動生成。手動編集不可。 */\nreturn '" + swiper_version + "';\n");
+
   done();
 }
 

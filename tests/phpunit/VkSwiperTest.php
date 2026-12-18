@@ -235,7 +235,8 @@ class VkSwiperTest extends TestCase {
 
 		$this->assertNotEmpty( $uri );
 		$this->assertStringEndsWith( '/', $uri );
-		$this->assertStringContainsString( 'vk-swiper/src/', $uri );
+		// worktree ではコピーのディレクトリ名がリポジトリ名と異なる。
+		$this->assertStringContainsString( basename( dirname( $path ) ) . '/src/', $uri );
 	}
 
 	/**
