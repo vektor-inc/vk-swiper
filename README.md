@@ -31,6 +31,7 @@ VkSwiper::enqueue_swiper();
 
 ## Change log
 
+* [ 不具合修正 ] Composer の配布物に開発用ファイルが含まれ、同梱したテーマ・プラグインが WordPress.org の自動審査でアップロードできない不具合を修正
 * [ 開発環境 ] 開発用パッケージの脆弱性（glob・minimatch・qs・ws）を解消するため、@wordpress/env を 12.4.1 に更新し、rimraf・qs を overrides で固定
 
 = 0.4.3 =
