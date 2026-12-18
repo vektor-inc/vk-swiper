@@ -19,6 +19,13 @@ autoload.php を読み込み
 require_once dirname( __FILE__ ) . '/vendor/autoload.php';
 ```
 
+各製品で、自分の vendor 内の bootstrap.php を init 優先度20より前に直接読み込みます。
+Composer の autoload.files は使いません。
+
+```php
+require_once __DIR__ . '/vendor/vektor-inc/vk-swiper/bootstrap.php';
+```
+
 本体を読み込んで実行
 
 ```
@@ -29,7 +36,19 @@ VkSwiper::enqueue_swiper();
 
 ---
 
+採用候補と実際の登録内容は、次の API で確認できます（登録や読み込みは行いません）。
+
+```php
+$info = \VektorInc\VK_Swiper\SwiperRegistry::get_asset_info();
+```
+
+全候補からメジャーバージョンを問わず最新版を選びます。同じ版は先着順です。
+既に登録済みのハンドルは保持するため、`selected` と `registered` が異なる場合があります。
+詳細は [仕様書](docs/specification-swiper-registry.md) を参照してください。
+
 ## Change log
+
+* [ 機能追加 ] 複数製品が同梱する Swiper の最新版の選択と、採用結果・実際の登録内容の確認 API を追加
 
 * [ 不具合修正 ] Composer の配布物に開発用ファイルが含まれ、同梱したテーマ・プラグインが WordPress.org の自動審査でアップロードできない不具合を修正
 * [ 不具合修正 ] 古いブラウザでフェード効果のスライダーが意図しないリンクへ遷移する、ページネーションのドットがくっつくなどの不具合を修正
