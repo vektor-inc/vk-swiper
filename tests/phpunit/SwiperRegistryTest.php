@@ -313,7 +313,66 @@ class SwiperRegistryTest extends WP_UnitTestCase {
 			$command = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/fixtures/bootstrap-copies.php' ) . ' ' . escapeshellarg( ABSPATH ) . ' ' . escapeshellarg( $order );
 			exec( $command, $output, $code );
 			$this->assertSame( 0, $code, implode( "\n", $output ) );
+			$this->assertSame( array( 'OK' ), $output );
 			$output = array();
+		}
+	}
+
+	/**
+	 * 入口ファイルへの直接アクセスを防ぐ。
+	 *
+	 * @return void
+	 */
+	public function test_bootstrap_direct_access() {
+		foreach ( array( 'bootstrap.php', 'config.php' ) as $file ) {
+			$output  = array();
+			$script  = 'require ' . var_export( dirname( __DIR__, 2 ) . '/' . $file, true ) . '; echo "continued";';
+			$command = escapeshellarg( PHP_BINARY ) . ' -r ' . escapeshellarg( $script ) . ' 2>&1';
+			exec( $command, $output, $code );
+			$this->assertSame( 0, $code, $file );
+			$this->assertSame( array(), $output, $file );
+		}
+	}
+
+	/**
+	 * 製品の inc/vk-swiper に複製した設定が自分のコピーを登録する。
+	 *
+	 * @return void
+	 */
+	public function test_config_registers_product_copy() {
+		$root        = dirname( __DIR__, 2 );
+		$product     = sys_get_temp_dir() . '/vk-swiper-product-' . uniqid();
+		$library     = $product . '/vendor/vektor-inc/vk-swiper';
+		$directories = array( $product, $product . '/inc', $product . '/inc/vk-swiper', $product . '/vendor', $product . '/vendor/vektor-inc', $library, $library . '/src' );
+		$files       = array(
+			$product . '/inc/vk-swiper/config.php' => $root . '/config.php',
+		);
+		foreach ( array( 'bootstrap.php', 'src/AssetUrl.php', 'src/SwiperRegistry.php', 'src/swiper-version.php' ) as $file ) {
+			$files[ $library . '/' . $file ] = $root . '/' . $file;
+		}
+		try {
+			// 製品の配置を再現し、雛形をそのまま読み込む。
+			foreach ( $directories as $directory ) {
+				mkdir( $directory );
+			}
+			foreach ( $files as $destination => $source ) {
+				copy( $source, $destination );
+			}
+			require $product . '/inc/vk-swiper/config.php';
+			$candidates = apply_filters( 'vk_swiper_candidates', array() );
+			$this->assertContains( $library, array_column( $candidates, 'path' ) );
+		} finally {
+			// 複製したファイルとディレクトリを片付ける。
+			foreach ( array_keys( $files ) as $file ) {
+				if ( file_exists( $file ) ) {
+					unlink( $file );
+				}
+			}
+			foreach ( array_reverse( $directories ) as $directory ) {
+				if ( is_dir( $directory ) ) {
+					rmdir( $directory );
+				}
+			}
 		}
 	}
 }

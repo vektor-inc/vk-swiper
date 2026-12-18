@@ -6,7 +6,8 @@
  */
 
 // データベースには接続せず、WordPress 本体のフックだけを使う.
-require $argv[1] . 'wp-includes/plugin.php';
+define( 'ABSPATH', $argv[1] );
+require ABSPATH . 'wp-includes/plugin.php';
 eval( 'namespace VektorInc\\VK_Swiper; class VkSwiper {}' );
 $root  = dirname( __DIR__, 3 );
 $temp  = sys_get_temp_dir() . '/vk-swiper-copies-' . uniqid();
@@ -50,3 +51,5 @@ try {
 	}
 	rmdir( $temp );
 }
+
+echo "OK\n";

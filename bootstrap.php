@@ -7,6 +7,10 @@
 
 namespace VektorInc\VK_Swiper;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // 古い VkSwiper のオートローダーやクラス定義に依存させない.
 if ( ! class_exists( __NAMESPACE__ . '\\AssetUrl', false ) ) {
 	require_once __DIR__ . '/src/AssetUrl.php';
